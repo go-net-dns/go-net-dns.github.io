@@ -31,7 +31,7 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
 
 [[params.repos]]
   name = "dnsctl"
-  status = "v0.0.4"
+  status = "v0.0.5"
   ci = true
   godoc = false
   blurb = "The command-line client of `dnsd`: dynamic DNS updates over gRPC and per-record ACME tokens, signed with SSH keys."
