@@ -13,7 +13,7 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
 # README or code.
 # "status" = the newest tag, or that there is none.
 # "ci"     = true only where .github/workflows/ci.yml exists.
-# "godoc"  = true only where the pkg.go.dev page exists.
+# "godoc"  = true only where the pkg.go.dev page shows the documentation.
 [[params.repos]]
   name = "dnsname"
   status = "v0.1.0"
@@ -39,7 +39,9 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
   name = "libdnsd"
   status = "no tagged release"
   ci = true
-  godoc = true
+  # pkg.go.dev hides the documentation for lack of a licence. Set to true once
+  # libdnsd has a merged licence and that page shows its documentation.
+  godoc = false
   blurb = "The library `dnsd` and `dnsctl` share: SSH signing, ACME tokens, name normalisation and gRPC helpers."
 
 # No licence chip: not every repository has a licence file yet.

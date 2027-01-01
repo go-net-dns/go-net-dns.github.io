@@ -31,7 +31,7 @@
 <span class="c-cmd">ParseHost("0x7f.1")</span> = <span class="c-key">"", the last label is a number, so the name reads as an IPv4 address</span>
 <span class="c-cmd">ParseHost("bücher.example")</span> = <span class="c-key">"", the name is not ASCII: write an internationalised name in its xn-- form</span>
 <span class="c-cmd">IsLocalhost("app.localhost")</span> = <span class="c-out">true</span>
-<span class="c-cmd">ParseService</span>: <span class="c-out">https tcp example.com, &lt;nil&gt;</span>
+<span class="c-cmd">ParseService("_https._tcp.example.com")</span> = <span class="c-out">https tcp example.com, &lt;nil&gt;</span>
 <span class="c-cmd">idn.ParseHost("xn--0.example")</span> = <span class="c-key">"", an xn-- label is not the canonical form of an internationalised label: "xn--0"</span></pre>
     </div>
   </div></div>
@@ -44,7 +44,7 @@
       <div class="card">
         <h3><a href="https://github.com/go-net-dns/{{ .name }}"><code>{{ .name }}</code></a> <small>{{ .status }}</small></h3>
         <p>{{ .blurb | markdownify }}</p>
-        <p>
+        <p style="margin-top:10px">
           {{ if .ci }}<a href="https://github.com/go-net-dns/{{ .name }}/actions/workflows/ci.yml"><img src="https://github.com/go-net-dns/{{ .name }}/actions/workflows/ci.yml/badge.svg" alt="{{ .name }} CI status" height="20"></a>{{ end }}
           {{ if .godoc }}<a href="https://pkg.go.dev/github.com/go-net-dns/{{ .name }}">pkg.go.dev</a>{{ end }}
         </p>
