@@ -24,7 +24,7 @@ jobs:
           cache: false
       - uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: "0.173.2"
+          hugo-version: "0.174.0"
           extended: true
       - run: hugo --minify --destination ./public
       # `go run` with no version runs the landingkit that go.mod pins.
