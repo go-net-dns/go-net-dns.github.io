@@ -26,7 +26,7 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
   status = "no release yet"
   ci = true
   godoc = false
-  blurb = "An authoritative DNS server configured with HCL files. It can forward other queries to upstream servers, and takes signed dynamic updates over gRPC."
+  blurb = "An authoritative DNS server configured with HCL files. It takes signed dynamic updates over gRPC, serves zone transfers and has an ACME DNS-01 endpoint."
 
 [[params.repos]]
   name = "dnsctl"
