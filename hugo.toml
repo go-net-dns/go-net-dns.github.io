@@ -10,7 +10,8 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
     path = "github.com/go-fleettools/landingkit"
 
 # One card per project repository. Each line is taken from the repository's
-# README or code.
+# README or code. Every card links to https://go-net-dns.github.io/docs/<name>/,
+# so a new card needs its page in go-net-dns/docs first.
 # "status" = the newest tag, or that there is none.
 # "ci"     = true only where .github/workflows/ci.yml exists.
 # "godoc"  = true only where the pkg.go.dev page shows the documentation.
@@ -30,7 +31,7 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
 
 [[params.repos]]
   name = "dnsctl"
-  status = "v0.0.3"
+  status = "v0.0.5"
   ci = true
   godoc = false
   blurb = "The command-line client of `dnsd`: dynamic DNS updates over gRPC and per-record ACME tokens, signed with SSH keys."

@@ -32,7 +32,8 @@ jobs:
         env:
           GOWORK: "off"
         run: go run github.com/go-fleettools/landingkit/cmd/landingkit check public
+      # go-net-dns/docs publishes /docs/, so those links are checked on the live site.
       - name: every link and image resolves
         env:
           GOWORK: "off"
-        run: go run github.com/go-fleettools/landingkit/cmd/landingkit links -site https://go-net-dns.github.io/ public
+        run: go run github.com/go-fleettools/landingkit/cmd/landingkit links -site https://go-net-dns.github.io/ -deployed-only docs/ public
