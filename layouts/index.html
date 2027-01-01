@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ .Site.Title }}: DNS in Go</title>
+<meta name="description" content="go-net-dns is DNS in Go: an authoritative server configured with HCL files, its command-line client, and a library that parses and validates host names and service names.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+{{ partial "styles.html" . }}
+</head>
+<body class="lm">
+  <header class="nav"><div class="wrap">
+    <a class="brand" href="/"><img class="glyph" src="/img/logo.svg" width="32" height="32" alt="go-net-dns logo"> go-net-dns</a>
+    <nav><a href="#repos">Repositories</a></nav>
+    {{ partial "theme-toggle.html" . }}
+  </div></header>
+  {{ partial "fork-ribbon.html" "https://github.com/go-net-dns" }}
+
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1 class="head">DNS in Go,<br><span class="accent">from names to zones.</span></h1>
+      <p class="sub">An authoritative server configured with HCL files, its command-line client, and the rules for host names as a library.</p>
+      <div class="trust"><span><b>{{ len .Site.Params.repos }}</b> repositories</span></div>
+    </div>
+    <div class="term">
+      <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="t">dnsname v0.1.0</span></div>
+{{/* The output of a program compiled against dnsname v0.1.0 and run, calling
+     the functions named on each line. Not typed by hand. */}}
+<pre style="white-space:pre-wrap"><span class="c-com">// what dnsname v0.1.0 answers</span>
+<span class="c-cmd">ParseHost("Registry.Example")</span> = <span class="c-out">"registry.example", &lt;nil&gt;</span>
+<span class="c-cmd">ParseHost("0x7f.1")</span> = <span class="c-key">"", the last label is a number, so the name reads as an IPv4 address</span>
+<span class="c-cmd">ParseHost("bücher.example")</span> = <span class="c-key">"", the name is not ASCII: write an internationalised name in its xn-- form</span>
+<span class="c-cmd">IsLocalhost("app.localhost")</span> = <span class="c-out">true</span>
+<span class="c-cmd">ParseService("_https._tcp.example.com")</span> = <span class="c-out">https tcp example.com, &lt;nil&gt;</span>
+<span class="c-cmd">idn.ParseHost("xn--0.example")</span> = <span class="c-key">"", an xn-- label is not the canonical form of an internationalised label: "xn--0"</span></pre>
+    </div>
+  </div></div>
+
+  <section id="repos"><div class="wrap">
+    <span class="eyebrow">Repositories</span>
+    <h2>A server, its client, <i>and the code under them</i>.</h2>
+    <div class="grid">
+      {{ range .Site.Params.repos }}
+      <div class="card">
+        <h3><a href="https://github.com/go-net-dns/{{ .name }}"><code>{{ .name }}</code></a> <small>{{ .status }}</small></h3>
+        <p>{{ .blurb | markdownify }}</p>
+        <p style="margin-top:10px">
+          {{ if .ci }}<a href="https://github.com/go-net-dns/{{ .name }}/actions/workflows/ci.yml"><img src="https://github.com/go-net-dns/{{ .name }}/actions/workflows/ci.yml/badge.svg" alt="{{ .name }} CI status" height="20"></a>{{ end }}
+          {{ if .godoc }}<a href="https://pkg.go.dev/github.com/go-net-dns/{{ .name }}">pkg.go.dev</a>{{ end }}
+        </p>
+      </div>
+      {{ end }}
+    </div>
+  </div></section>
+
+  <footer><div class="wrap"><span>© the go-net-dns authors</span>{{ partial "kit-version.html" . }}</div></footer>
+</body>
+</html>
